@@ -19,6 +19,7 @@
 - `00-how-to-use-this-template.md`의 진입 링크와 라이선스 설명을 현재 저장소 상태에 맞게 보완한다.
 - `AGENTS.md`와 `docs/00-layer-map.md`에서 팀 사용 가이드의 책임과 문맥 로딩 위치를 연결한다.
 - Git 관련 Source of Truth에서 브랜치 생성·전환과 원격 작업의 사람 승인 경계를 일관되게 맞춘다.
+- PR CI에서 확인된 runner의 `ripgrep` 누락을 `.github/workflows/harness-validation.example.yml`의 조건부 설치 단계로 보완한다.
 - 문서에 적는 기능, 명령어, 링크를 실제 문서, 스크립트, 테스트와 대조한다.
 - 문서 전용 변경의 근거와 검증 결과를 이 작업 공간에 기록한다.
 

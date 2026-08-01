@@ -14,6 +14,7 @@
 - 원격 `main`은 작업 기준 커밋 `0673bd8`과 동일하고 원격 `codex/readme-overhaul` 브랜치는 아직 없다.
 - 독립 문서 검토에서 `AGENTS.md`의 NMM 전용 프로젝트 정체성, 브랜치 생성·전환 승인 누락, 최소 구성의 validator 참조 파일 누락, Change Propagation 요약 누락과 PR 실행 환경 조건이 발견되어 모두 수정했다.
 - 적용 가이드의 최소 구성만 임시 디렉터리에 복사해 검증했다. 현재 저장소의 과거 보고서 색인을 그대로 복사하면 누락된 보고서 링크로 실패하므로, 새 프로젝트에서는 색인 데이터 행을 비우도록 안내했고 그 상태에서 `Harness validation passed.`를 확인했다.
+- draft PR #1의 `Harness Validation Example / harness`는 GitHub runner에 `rg`가 없어 실패했다. 문서 내용이나 validator 결과의 실패가 아니라 CI 환경 의존성 누락이 원인이며, 사용자 승인 후 `rg`가 없을 때만 `ripgrep`을 설치하는 단계로 보완했다.
 
 ## Decisions
 
@@ -24,8 +25,7 @@
 
 ## Open Questions
 
-- 커밋·푸시·PR 진행 여부: 수정 및 검증 보고 후 사용자 승인 필요
-- PR 병합 방식: PR 생성 후 사용자 지시 필요
+- PR 병합 방식: CI 통과 확인 후 사용자 지시 필요
 - 병합 후 원격 저장소명 변경 여부와 로컬 클론 보관 여부: 후속 승인 필요
 - Notion 연동을 향후 이 범용 템플릿에서 분리하거나 비활성화할지 여부: 이번 문서 개선 범위 밖의 후속 결정
 

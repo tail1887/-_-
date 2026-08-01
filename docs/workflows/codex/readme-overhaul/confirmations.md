@@ -29,7 +29,7 @@ Use this file to record when AI should stop and ask for human confirmation.
   - work expands beyond `plan.md`
   - a feature should move to another branch
   - implementation reveals a new product decision
-- Human response: 2026-08-01 사용자가 `collaboration-harness-team-usage-guide.md`를 제공한 뒤 “좋아 그러면 보완해줘”라고 승인했다. 새 범용 팀 사용 가이드 작성과 README·문서 지도 연결을 현재 브랜치 범위에 포함한다.
+- Human response: 2026-08-01 사용자가 `collaboration-harness-team-usage-guide.md`를 제공한 뒤 “좋아 그러면 보완해줘”라고 승인했다. 새 범용 팀 사용 가이드 작성과 README·문서 지도 연결을 현재 브랜치 범위에 포함한다. PR CI가 runner의 `rg` 누락으로 실패한 뒤 사용자가 “그러면 진행해”라고 답해 workflow의 조건부 `ripgrep` 설치 수정을 추가 승인했다.
 
 ## Verification Confirm
 
