@@ -35,7 +35,7 @@ Use this file to record TDD and CI/CD evidence for this branch.
 ## CI/CD Gate
 
 - CI required: yes, after PR
-- CI result: prior run failed because the GitHub runner lacked `rg`; local fix verified and pending rerun after push. 실패 실행: https://github.com/tail1887/-_-/actions/runs/30702664068/job/91376277980
+- CI result: passed on commit `a32d022`; `Install ripgrep`, shell syntax, and harness validation completed successfully. 성공 실행: https://github.com/tail1887/-_-/actions/runs/30702840900/job/91376743679
 - Deploy/publish required: no
 - Deployment confirmation: 해당 없음
 - Rollback/smoke notes: 하네스 기능 파일·스크립트·테스트는 수정하지 않았다. CI 변경은 `ripgrep` 조건부 설치 단계 하나이며, 문제가 생기면 해당 step만 되돌릴 수 있다.
