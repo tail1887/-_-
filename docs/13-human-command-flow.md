@@ -12,10 +12,10 @@ feature/task-crud workspace 만들어서 범위 초안 잡아줘
 
 AI does:
 
-- Runs `scripts/start-workflow.sh feature task-crud "Task CRUD"` or asks before checkout if Git state is risky.
+- Treats the explicit `feature/task-crud workspace 만들어서` request as branch/workspace creation confirmation, checks the worktree, and records it in `sync.md`. If the requested branch or checkout scope is unclear, asks for Git Sync Confirm before running `scripts/start-workflow.sh feature task-crud "Task CRUD"`.
 - Drafts `plan.md`, `sync.md`, and `quality.md`.
 - Presents the Workspace Created or Start Sync Required next-action menu.
-- Asks for Scope Confirm and, when needed, Git Sync Confirm.
+- Asks for Scope Confirm and any Git Sync Confirm not already covered by the explicit request.
 
 ## 2) Confirm Before Implementation
 

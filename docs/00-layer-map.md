@@ -21,12 +21,13 @@ Project-specific files may change, but the layer roles should stay stable.
 | Git Sync Policy | main synchronization, branch freshness, PR, and Git safety rules | `docs/11-git-sync-policy.md` |
 | Quality Gates | TDD, branch checks, CI, CD, and verification evidence rules | `docs/12-quality-gates.md` |
 | Human Command Flow | practical human prompts and AI responsibilities for operating the harness | `docs/13-human-command-flow.md` |
+| Team Usage Guide | day-to-day human usage, responsibility boundaries, confirmation gates, and request examples derived from the operating rules | `docs/team-usage-guide.md` |
 | Decision Option Brief | high-impact choice classification, candidate comparison, exclusion reasons, and recommendation format | `docs/14-decision-option-brief.md` |
 | Context Budget Rule | Lite/Escalate/Audit read modes for reducing token waste without skipping required context | `docs/15-context-budget-rule.md` |
 | Existing Codebase Adoption | baseline + next-change adoption mode for repos that already have codebase or operational inertia | `docs/16-existing-codebase-adoption.md` |
 | Branch Workspaces | branch-specific working plans, notes, and reports | `docs/workflows/` |
 | Evidence | Phase reports, Hotfix reports, screenshots, logs, and latest-report index | `docs/reports/` |
-| External Summary | concise public or stakeholder-facing summary | `README.md` |
+| External Summary | concise public or stakeholder-facing summary and navigation | `README.md`, `docs/README.md` |
 
 ## 2) Change Propagation Paths
 
@@ -39,12 +40,13 @@ Use the earliest impacted layer as the start point, then review/update only the 
 | Architecture change | Architecture -> Interface -> Acceptance -> Regression -> Manual Verification -> Workflow |
 | Interface or schema change | Interface -> Acceptance -> Regression -> Manual Verification -> Workflow |
 | Development operations change | Development Operations -> Manual Verification -> Workflow |
-| Git sync policy change | Development Operations -> Workflow -> Collaboration Agreement -> Next Action Menu |
-| Quality gate change | Development Operations -> Acceptance -> Regression -> Manual Verification -> Workflow -> Collaboration Agreement -> Next Action Menu |
-| Human command flow change | Workflow -> Collaboration Agreement -> Next Action Menu |
+| Git sync policy change | Development Operations -> Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide |
+| Quality gate change | Development Operations -> Acceptance -> Regression -> Manual Verification -> Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide |
+| Human command flow change | Workflow -> Collaboration Agreement -> Next Action Menu -> Team Usage Guide |
 | Decision option brief change | Workflow -> Collaboration Agreement -> Next Action Menu |
-| Context budget or context loading change | Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Branch Workspaces -> Evidence |
-| Existing codebase adoption mode change | Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Context Budget Rule -> Evidence |
+| Context budget or context loading change | Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide -> Branch Workspaces -> Evidence |
+| Existing codebase adoption mode change | Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide -> Context Budget Rule -> Evidence |
+| Team-facing usage or responsibility wording change | Team Usage Guide -> External Summary when the public entry path changes |
 | Acceptance scenario change | Acceptance -> Regression -> Manual Verification -> Workflow |
 | Regression/failure criteria change | Regression -> Manual Verification -> Workflow |
 | Manual verification change | Manual Verification -> Workflow |
@@ -63,6 +65,7 @@ Load context by layer, not by reading every document.
 | UI/UX or user-flow change | Acceptance, Manual Verification, current Workflow Phase, and 1-2 relevant Evidence reports |
 | Core feature or integration change | Architecture, Interface, Acceptance, Regression, Manual Verification, current Workflow Phase, and 1-2 relevant Evidence reports |
 | Hotfix | Current Workflow Phase, related Regression scenario, related Manual Verification playbook, and previous/relevant Evidence report |
+| Harness usage or responsibility question | Team Usage Guide and Human Command Flow; add current workspace, Git, CI, and related Source of Truth when the answer depends on actual state |
 | Whole-project audit or retrospective | Layer Map, Source of Truth layers, Evidence index, and selected reports as needed |
 
 Context Budget modes from `docs/15-context-budget-rule.md` refine these paths:
@@ -121,6 +124,9 @@ layers:
   human_command_flow:
     files:
       - "docs/13-human-command-flow.md"
+  team_usage_guide:
+    files:
+      - "docs/team-usage-guide.md"
   decision_option_brief:
     files:
       - "docs/14-decision-option-brief.md"
@@ -139,6 +145,7 @@ layers:
   external_summary:
     files:
       - "README.md"
+      - "docs/README.md"
 ```
 
 ## 5) Lightweight Rule

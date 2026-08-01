@@ -5,9 +5,9 @@ Implementation order, prompts, and completion criteria live in [`docs/08-develop
 
 ## Project
 
-Target repository: `JUNGLE-TEAM1/NMM_team1`.
+**Document-Driven AI Collaboration Harness** — AI와 사람이 Phase 단위로 협업하도록 돕는 재사용 가능한 개발 운영 템플릿.
 
-**협업 하네스** — AI와 사람이 Phase 단위로 협업하도록 돕는 재사용 가능한 개발 운영 템플릿.
+이 저장소는 특정 애플리케이션의 소스가 아니라 하네스 자체를 관리한다. 공개 적용 사례는 `JUNGLE-TEAM1/NMM_team1`이며, 다른 프로젝트에 복사할 때는 이 섹션을 해당 프로젝트의 이름과 설명으로 바꾼다.
 
 ## License
 
@@ -39,8 +39,11 @@ This repository is licensed under the MIT License. See `LICENSE`.
 15. Decision Option Brief: `docs/14-decision-option-brief.md`
 16. Context Budget Rule: `docs/15-context-budget-rule.md`
 17. Existing Codebase Adoption: `docs/16-existing-codebase-adoption.md`
-18. Branch Workspaces: `docs/workflows/`
-19. External Summary: `README.md`
+18. Team Usage Guide: `docs/team-usage-guide.md`
+19. Branch Workspaces: `docs/workflows/`
+20. External Summary: `README.md`, `docs/README.md`
+
+`docs/team-usage-guide.md`와 External Summary는 상세 운영 규칙을 사람이 읽기 쉽게 연결하는 진입 문서다. 내용이 충돌하면 `docs/00-layer-map.md`와 해당 변경을 직접 정의하는 Source of Truth 문서가 우선한다.
 
 ## Tech Stack
 
@@ -68,7 +71,7 @@ This repository is licensed under the MIT License. See `LICENSE`.
 14. Before the next Phase, check `docs/reports/README.md` Latest Report Index when present, then read the previous Phase report and latest related area report.
 15. `docs/reports/` is an evidence layer, not Source of Truth. If it conflicts with Source of Truth, update Source of Truth through the Change Propagation Rule.
 16. Follow `docs/11-git-sync-policy.md` before Phase start, during upstream changes, and before merge/PR.
-17. Do not run pull, merge, rebase, push, PR creation, or PR merge without human confirmation when the command changes branch state or remote state.
+17. Do not create or switch branches, or run pull, merge, rebase, push, PR creation, or PR merge without human confirmation when the command changes branch state or remote state. An explicit human request that names the branch/workspace can satisfy this gate and should be recorded.
 18. Record branch sync status in the workspace `sync.md`.
 19. Follow `docs/12-quality-gates.md` for TDD, branch checks, CI, and CD/deploy gates.
 20. Record TDD and CI/CD evidence in workspace `quality.md`.
@@ -105,10 +108,13 @@ Documents are organized as reusable layers. When a change occurs, identify the e
 - Architecture change: Architecture -> Interface -> Acceptance -> Regression -> Manual Verification -> Workflow
 - Interface or schema change: Interface -> Acceptance -> Regression -> Manual Verification -> Workflow
 - Development operations change: Development Operations -> Manual Verification -> Workflow
-- Git sync policy change: Development Operations -> Workflow -> Collaboration Agreement -> Next Action Menu
-- Quality gate change: Development Operations -> Acceptance -> Regression -> Manual Verification -> Workflow -> Collaboration Agreement -> Next Action Menu
-- Human command flow change: Workflow -> Collaboration Agreement -> Next Action Menu
+- Git sync policy change: Development Operations -> Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide
+- Quality gate change: Development Operations -> Acceptance -> Regression -> Manual Verification -> Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide
+- Human command flow change: Workflow -> Collaboration Agreement -> Next Action Menu -> Team Usage Guide
 - Decision option brief change: Workflow -> Collaboration Agreement -> Next Action Menu
+- Context budget or context loading change: Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide -> Branch Workspaces -> Evidence
+- Existing codebase adoption mode change: Workflow -> Collaboration Agreement -> Next Action Menu -> Human Command Flow -> Team Usage Guide -> Context Budget Rule -> Evidence
+- Team-facing usage or responsibility wording change: Team Usage Guide -> External Summary when the public entry path changes
 - Acceptance scenario change: Acceptance -> Regression -> Manual Verification -> Workflow
 - Regression/failure criteria change: Regression -> Manual Verification -> Workflow
 - Manual verification change: Manual Verification -> Workflow
@@ -125,6 +131,7 @@ Do not read every document for every task. Always read `AGENTS.md` first, then u
 - Read all reports only for audit, retrospective, or whole-project analysis.
 - For document consistency checks, use `rg` first and then read only relevant sections.
 - Apply `docs/15-context-budget-rule.md`: default to Lite Read, use Escalate Read for contract/data/security/sync/quality/integration risk, and use Audit Read only for whole-project checks or explicit audits.
+- For general harness usage, human/AI responsibility, or request phrasing questions, start with `docs/team-usage-guide.md`. For completion, PR, merge, or other current-state judgments, also inspect the workspace, Git, CI, and related Source of Truth.
 - When a workspace exists, use `scripts/status-workflow.sh <workspace>` as a summary entry point before opening detailed workspace files.
 - Record Context Budget mode and the main documents read in the Phase report.
 

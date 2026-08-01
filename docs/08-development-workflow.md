@@ -102,7 +102,7 @@ Follow `docs/11-git-sync-policy.md` for start, mid-phase, pre-merge, and PR deci
 - Mid-Phase Sync: if upstream main changes or shared Source of Truth docs change, stop and ask for a sync decision.
 - Pre-Merge Sync: before completion/integration, re-check main freshness and record conflicts or validation.
 - Push / PR: prefer PR-based integration and record branch, PR link, and merge status in `sync.md`.
-- AI records sync status but does not run pull, merge, rebase, push, PR creation, or PR merge without human confirmation.
+- AI records sync status but does not create or switch branches, or run pull, merge, rebase, push, PR creation, or PR merge without human confirmation. An explicit request naming the branch/workspace can satisfy and be recorded as the branch creation confirmation.
 
 ## Quality Gate Rule
 
