@@ -10,6 +10,7 @@ This document records shared collaboration agreements that should not change per
 - `docs/11-git-sync-policy.md` defines main freshness, PR, and Git safety rules.
 - `docs/12-quality-gates.md` defines TDD, branch checks, CI, and CD/deploy gates.
 - `docs/15-context-budget-rule.md` defines Lite/Escalate/Audit context loading.
+- `docs/team-usage-guide.md` explains these rules as a day-to-day team workflow; the related Source of Truth wins if they conflict.
 - Source of Truth docs win over reports when they conflict.
 
 ## 2) Branch And Workspace Agreement
@@ -47,7 +48,7 @@ Each branch workspace records confirmation status in `confirmations.md`.
 | Scope Change Confirm | work expands beyond `plan.md` | whether to expand current branch, split another branch, or defer |
 | Verification Confirm | final verification starts | test/build/smoke commands, manual verification path, completion criteria |
 | Quality Gate Confirm | TDD or CI/CD expectations are unclear, skipped, or changed | failing-first evidence, branch check commands, CI requirements, skipped checks, CD/deploy gate |
-| Git Sync Confirm | pull, merge, rebase, push, PR creation, or PR merge could change branch or remote state | command to run, expected branch, dirty-worktree status, base/main commit, rollback plan if relevant |
+| Git Sync Confirm | branch creation/switch, pull, merge, rebase, push, PR creation, or PR merge could change branch or remote state | command to run, expected branch, dirty-worktree status, base/main commit, rollback plan if relevant |
 | Sync Conflict Confirm | main changed during the Phase or shared Source of Truth conflicts with the branch | whether to rebase/merge now, continue with recorded risk, split a follow-up branch, or pause |
 | Completion Confirm | branch is considered done | changed summary, verification result, remaining risk, next task context |
 | Integration Conflict Confirm | integration branch resolves conflicting source branch assumptions | final model/interface/acceptance/regression/manual verification direction |
@@ -169,7 +170,7 @@ These can usually proceed inside the current branch workspace:
 - Use `--dry-run` before creating unfamiliar branch/workspace names.
 - Use `git pull --ff-only` as the default main update command only after human confirmation.
 - Prefer PR-based integration over direct main push.
-- Do not automate pull, merge, rebase, push, PR creation, or PR merge without a confirmation gate.
+- Do not create or switch branches, or automate pull, merge, rebase, push, PR creation, or PR merge without a confirmation gate. A human request that explicitly names the branch/workspace can satisfy the branch creation gate.
 - Use `.github/pull_request_template.md` for PR handoff when the project uses PRs.
 - Treat `.github/workflows/harness-validation.example.yml` as an optional CI example, not an active requirement.
 

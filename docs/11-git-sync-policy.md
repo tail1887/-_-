@@ -7,13 +7,13 @@ This document defines how branch workspaces stay aligned with `main` without hid
 - Start each Phase from the latest approved `main` Source of Truth.
 - Re-sync with `main` before a Phase is considered complete or integration-ready.
 - Use `git pull --ff-only` as the default pull policy.
-- Do not pull, merge, rebase, push, or create PRs without human confirmation.
+- Do not create or switch branches, or run pull, merge, rebase, push, PR creation, or PR merge without human confirmation.
 - Prefer feature branch push and PR review over direct push to `main`.
 - Do not sync while the worktree is dirty unless the human explicitly accepts the risk.
 
 ## 2) Phase Start Sync
 
-Before creating or starting a Phase workspace, AI should ask for Git Sync Confirm when a real repository is involved.
+Before creating or starting a Phase workspace, AI should ask for Git Sync Confirm when a real repository is involved. If the human already requested a named branch/workspace explicitly, record that request as the confirmation instead of asking again.
 
 Recommended commands after confirmation:
 
@@ -88,5 +88,5 @@ When main or another branch changes shared Source of Truth:
 
 ## 7) Why Not Fully Automate
 
-Pull, merge, rebase, push, and PR operations can change history, mix unrelated work, or publish incomplete decisions.
+Branch creation/switch, pull, merge, rebase, push, and PR operations can change the working state or history, mix unrelated work, or publish incomplete decisions.
 The harness automates recording and validation, but keeps these operations behind human confirmation.

@@ -50,7 +50,7 @@ scripts/start-workflow.sh docs workflow-automation "Workflow automation"
 - Record start, mid-phase, pre-merge, and PR status in workspace `sync.md`.
 - If main changes during a Phase, stop and ask the human whether to rebase/merge now, continue and record risk, or split follow-up work.
 - Prefer PR-based integration over direct main push.
-- Do not automate merge, rebase, push, PR creation, or PR merge without a confirmation gate.
+- Do not create or switch branches, or run pull, merge, rebase, push, PR creation, or PR merge without a confirmation gate. A human request that explicitly names the branch/workspace can be recorded as that confirmation.
 
 ## 4) Commit Rules
 
