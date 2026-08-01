@@ -31,4 +31,4 @@ Do not run pull, merge, rebase, push, or PR actions without human confirmation.
 
 - pushed branch: `origin/codex/readme-overhaul`
 - PR link: https://github.com/tail1887/-_-/pull/1
-- merge status: draft PR open, mergeable; merge는 별도 사용자 승인 전 보류
+- merge status: draft 해제와 squash merge 승인 완료; 승인 기록 반영과 최종 CI 확인 후 실행

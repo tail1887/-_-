@@ -59,7 +59,7 @@ Use this file to record when AI should stop and ask for human confirmation.
   - start sync command/result before implementation
   - mid-phase upstream change action
   - pre-merge sync command/result before completion
-- Human response: 지정 원격을 새 경로에 클론하고 지정 브랜치를 생성하도록 승인했다. 2026-08-01 사용자가 최종 변경 보고 뒤 “진행해”라고 답해 현재 `codex/readme-overhaul`의 커밋·push·PR 생성을 승인했다. pull·merge·rebase와 PR merge는 승인 범위에 포함되지 않는다.
+- Human response: 지정 원격을 새 경로에 클론하고 지정 브랜치를 생성하도록 승인했다. 2026-08-01 사용자가 최종 변경 보고 뒤 “진행해”라고 답해 현재 `codex/readme-overhaul`의 커밋·push·PR 생성을 승인했다. 이후 CI 통과와 PR 상태를 보고하고 “Draft를 해제하고 PR을 병합할까요?”라고 확인한 뒤 사용자가 다시 “진행해”라고 답해 승인 기록 커밋·push, Draft 해제와 squash merge를 승인했다. 원격 브랜치 삭제와 로컬 클론 정리는 승인 범위에 포함되지 않는다.
 
 ## Sync Conflict Confirm
 
