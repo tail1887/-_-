@@ -33,7 +33,7 @@ Use this file to record TDD and CI/CD evidence for this branch.
 ## CI/CD Gate
 
 - CI required: yes, after PR
-- CI result: pending; `.github/workflows/harness-validation.example.yml`은 예시 파일이지만 GitHub에서 활성 워크플로로 인식된다. 사용자 승인 후 PR을 생성하면 결과를 확인한다.
+- CI result: pending after final handoff-record push; draft PR #1에서 `Harness Validation Example / harness` 결과를 외부 상태로 확인한다. 최초 실행: https://github.com/tail1887/-_-/actions/runs/30702638732/job/91376211931
 - Deploy/publish required: no
 - Deployment confirmation: 해당 없음
 - Rollback/smoke notes: 문서 전용 변경이며 기능 파일·스크립트·테스트는 수정하지 않았다. PR 전 로컬 검증은 모두 통과했다.
